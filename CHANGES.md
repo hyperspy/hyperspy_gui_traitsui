@@ -4,6 +4,8 @@
 
 ## v2.2.1 (UNRELEASED)
 
+* Add a Reset shortcuts button to the Plot preferences view. ([#120](https://github.com/hyperspy/hyperspy_gui_traitsui/pull/120))
+
 
 ## v2.2.0 (2026-11-27)
 
