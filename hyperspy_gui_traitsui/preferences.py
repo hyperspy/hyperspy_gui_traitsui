@@ -24,12 +24,32 @@ from hyperspy_gui_traitsui.buttons import SaveButton
 from hyperspy_gui_traitsui.utils import add_display_arg
 
 
+ResetShortcutsButton = tui.Action(
+    name="Reset shortcuts",
+    action="reset_shortcuts",
+)
+
+
 class PreferencesHandler(tui.Handler):
 
     def save(self, info):
         # Removes the span selector from the plot
         info.object.save()
         return True
+
+    def reset_shortcuts(self, info):
+        reset_shortcuts = getattr(info.object.Plot, "reset_shortcuts", None)
+        if reset_shortcuts is not None:
+            reset_shortcuts()
+
+
+def _reset_shortcuts_buttons():
+    """Return the shortcut reset action when supported by HyperSpy."""
+    from hyperspy.defaults_parser import preferences
+
+    if hasattr(preferences.Plot, "reset_shortcuts"):
+        return [ResetShortcutsButton]
+    return []
 
 PREFERENCES_VIEW = tui.View(
     tui.Group(tui.Item('General', style='custom', show_label=False, ),
@@ -39,7 +59,7 @@ PREFERENCES_VIEW = tui.View(
     tui.Group(tui.Item('Plot', style='custom', show_label=False, ),
               label='Plot'),
     title='Preferences',
-    buttons=[SaveButton, CancelButton],
+    buttons=[SaveButton, *_reset_shortcuts_buttons(), CancelButton],
     handler=PreferencesHandler,)
 
 
