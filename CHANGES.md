@@ -4,7 +4,7 @@
 
 ## v2.2.1 (UNRELEASED)
 
-* Add a Reset shortcuts button to the Plot preferences view. ([#120](https://github.com/hyperspy/hyperspy_gui_traitsui/pull/120))
+* Add a Reset shortcuts button to the Plot preferences view and per-axis checkbox controls for selecting arrow-key navigation dimensions in the axes and navigation sliders GUIs. ([#120](https://github.com/hyperspy/hyperspy_gui_traitsui/pull/120))
 
 
 ## v2.2.0 (2026-11-27)
