@@ -16,7 +16,6 @@
 # You should have received a copy of the GNU General Public License
 # along with HyperSpy. If not, see <https://www.gnu.org/licenses/#GPL>.
 
-import sys
 from types import SimpleNamespace
 
 import pytest
@@ -41,11 +40,8 @@ def test_preferences_view_has_reset_shortcuts_button():
 def test_reset_shortcuts_action_restores_defaults_only():
     plot = hs.preferences.Plot
     names = (
-        "platform_shortcuts",
-        "modifier_dims_01",
-        "modifier_dims_23",
-        "modifier_dims_45",
-        "dims_024_increase",
+        "key_navigation_left",
+        "key_navigation_dimension_right",
         "key_toggle_log",
         "key_widget_increase",
         "key_toggle_residual",
@@ -53,11 +49,9 @@ def test_reset_shortcuts_action_restores_defaults_only():
     original = {name: getattr(plot, name) for name in names}
     original_cmap = plot.cmap_signal
     try:
-        preset = "macos" if sys.platform == "darwin" else "standard"
         plot.trait_set(
-            platform_shortcuts=preset,
-            modifier_dims_01="ctrl",
-            dims_024_increase="d",
+            key_navigation_left="ctrl+h",
+            key_navigation_dimension_right="alt+j",
             key_toggle_log="g",
             key_widget_increase="=",
             key_toggle_residual="z",
@@ -66,29 +60,12 @@ def test_reset_shortcuts_action_restores_defaults_only():
 
         PreferencesHandler().reset_shortcuts(SimpleNamespace(object=hs.preferences))
 
-        expected = (
-            ("shift", "alt+shift", "ctrl+shift")
-            if sys.platform == "darwin"
-            else ("shift", "ctrl", "alt")
-        )
-        assert plot.platform_shortcuts == "auto"
-        assert (
-            plot.modifier_dims_01,
-            plot.modifier_dims_23,
-            plot.modifier_dims_45,
-        ) == expected
-        assert plot.dims_024_increase == "right"
+        assert plot.key_navigation_left == "shift+left"
+        assert plot.key_navigation_dimension_right == "ctrl+shift+right"
         assert plot.key_toggle_log == "l"
         assert plot.key_widget_increase == "+"
         assert plot.key_toggle_residual == "d"
         assert plot.cmap_signal == "magma"
     finally:
-        plot.platform_shortcuts = original["platform_shortcuts"]
-        plot.trait_set(
-            **{
-                name: original[name]
-                for name in names
-                if name != "platform_shortcuts"
-            }
-        )
+        plot.trait_set(**original)
         plot.cmap_signal = original_cmap
